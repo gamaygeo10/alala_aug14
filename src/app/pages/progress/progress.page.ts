@@ -13,6 +13,7 @@ export class ProgressPage implements OnInit {
   selectedPeriod: string = 'today';
   customStartDate: string = '';
   customEndDate: string = '';
+  isPatientMode = false;
   
   chart: any;
   chartLoaded = false;
@@ -82,6 +83,10 @@ export class ProgressPage implements OnInit {
       console.warn('Chart.js not available, charts will be disabled');
       this.chartLoaded = false;
     }
+  }
+
+  togglePatientMode() {
+    this.isPatientMode = !this.isPatientMode;
   }
 
   async checkFirebaseConnection() {

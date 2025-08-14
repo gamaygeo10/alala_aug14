@@ -1,3 +1,24 @@
+<!-- Simple App Header (same look as Home) -->
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-title class="app-title">ALALA</ion-title>
+
+    <ion-buttons slot="end">
+      <!-- Patient Mode Toggle -->
+      <ion-button class="mode-toggle" (click)="togglePatientMode()">
+        <ion-icon [name]="isPatientMode ? 'lock-closed' : 'lock-open'"></ion-icon>
+        <span>{{ isPatientMode ? 'Patient' : 'Standard' }}</span>
+      </ion-button>
+
+      <!-- Settings -->
+      <ion-button routerLink="/settings" class="icon-btn">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
 <ion-content class="progress-screen">
   <!-- Loading Spinner -->
   <div class="loading-container" *ngIf="isLoading">
@@ -157,6 +178,29 @@
   </div>
 </ion-content>
 
+<!-- Bottom Tab Footer -->
+<div class="tab-footer">
+  <div class="tab-nav">
+    <!-- Flashcards -->
+    <div class="tab-item" routerLink="/people" aria-label="Flashcards">
+      <ion-icon name="albums-outline"></ion-icon>
+      <span>Flashcards</span>
+    </div>
+
+    <!-- Center Home Button -->
+    <div class="tab-item center-home" routerLink="/home" aria-label="Home">
+      <div class="home-circle">
+        <ion-icon name="home"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Progress (active here) -->
+    <div class="tab-item active" routerLink="/progress" aria-label="Progress">
+      <ion-icon name="analytics-outline"></ion-icon>
+      <span>Progress</span>
+    </div>
+  </div>
+</div>
 
 
 

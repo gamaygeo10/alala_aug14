@@ -1,26 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
 
+/* ========= Base layout & background (kept) ========= */
 .game-home-screen {
   --ion-background-color: transparent;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   font-family: 'Nunito', sans-serif;
-  
-  // Remove fixed height constraints
+
   min-height: auto;
   height: auto;
-  
-  // Fix padding for proper scrolling
+
   padding: 10px;
-  padding-bottom: 150px; // Increased bottom padding
-  
-  // Ensure proper scrolling
+  padding-bottom: 150px;
+
   overflow-y: visible;
   position: relative;
 
-  // Fixed background elements - make them absolute instead of fixed
   &::before {
     content: '';
-    position: absolute; // Changed from fixed
+    position: absolute;
     top: -50%;
     left: -50%;
     width: 200%;
@@ -35,10 +32,8 @@
   &::after {
     content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
     animation: shimmer 3s ease-in-out infinite;
     z-index: -1;
@@ -46,1167 +41,430 @@
   }
 }
 
+/* ========= Header ========= */
+ion-header ion-toolbar { --min-height: 64px; }
+ion-header ion-title { font-size: 22px; font-weight: 800; letter-spacing: .2px; }
+ion-header ion-button { --padding-start: 10px; --padding-end: 10px; }
+
+/* ========= Patient mode card (kept) ========= */
 .patient-mode-banner {
   background: linear-gradient(90deg, #4CAF50, #45a049);
-  color: white;
+  color: #fff;
   padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
-  z-index: 10;
-  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 14px;
+  box-shadow: 0 2px 8px rgba(76,175,80,.3);
+  z-index: 10; position: relative;
 
-  ion-icon {
-    font-size: 18px;
-  }
+  ion-icon { font-size: 18px; }
 }
 
 .patient-mode-section {
-  padding: 16px;
-  margin-bottom: 8px;
-  position: relative;
-  z-index: 10;
+  padding: 16px; margin-bottom: 8px; position: relative; z-index: 10;
 
   .patient-mode-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255,255,255,.95);
     border-radius: 16px;
     padding: 16px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.2);
     backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    animation: slideInUp 0.6s ease-out;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    animation: slideInUp .6s ease-out;
 
     .mode-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
+      display: flex; align-items: center; gap: 12px; flex: 1;
 
       .mode-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: rgba(0,0,0,0.05);
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 40px; height: 40px; border-radius: 50%;
+        background: rgba(0,0,0,.05);
+        display: flex; align-items: center; justify-content: center;
         animation: pulse 2s ease-in-out infinite;
 
-        ion-icon {
-          font-size: 20px;
-        }
+        ion-icon { font-size: 20px; }
       }
 
       .mode-text {
-        h3 {
-          font-size: 16px;
-          font-weight: 600;
-          color: #333;
-          margin: 0 0 2px 0;
-        }
-
-        p {
-          font-size: 13px;
-          color: #666;
-          margin: 0;
-        }
+        h3 { font-size: 16px; font-weight: 600; color: #333; margin: 0 0 2px; }
+        p { font-size: 13px; color: #666; margin: 0; }
       }
     }
 
-    ion-button {
-      --border-radius: 12px;
-      height: 36px;
-      font-weight: 600;
-      min-width: 80px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
+    ion-button { --border-radius: 12px; height: 36px; font-weight: 600; min-width: 80px; box-shadow: 0 4px 15px rgba(0,0,0,.2); }
   }
 }
 
+/* ========= Profile header (kept) ========= */
 .game-header {
-  padding: 20px 16px;
-  text-align: center;
-  position: relative;
-  z-index: 10;
+  padding: 20px 16px; text-align: center; position: relative; z-index: 10;
 
   .profile-bubble {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    animation: slideInDown 0.8s ease-out;
+    display: flex; flex-direction: column; align-items: center; gap: 15px;
+    animation: slideInDown .8s ease-out;
 
     .profile-avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 4px solid rgba(255,255,255,0.8);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.8);
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
       animation: bounce 2s ease-in-out infinite;
     }
 
     .welcome-badge {
-      h1 {
-        font-size: 24px;
-        font-weight: 700;
-        color: white;
-        margin: 0;
-        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      }
-
-      p {
-        font-size: 16px;
-        color: rgba(255,255,255,0.9);
-        margin: 5px 0 0 0;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-      }
+      h1 { font-size: 24px; font-weight: 700; color: #fff; margin: 0; text-shadow: 0 4px 20px rgba(0,0,0,.3); }
+      p { font-size: 16px; color: rgba(255,255,255,.9); margin: 5px 0 0; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
     }
   }
 }
 
-.game-section {
-  margin: 25px 0;
-  padding: 0 10px;
-  position: relative;
-  z-index: 1;
-  
-  &:last-child {
-    margin-bottom: 80px; // Extra space for last section
+/* ========= Sections & headers ========= */
+.game-section { margin: 25px 0; padding: 0 10px; position: relative; z-index: 1; }
+.game-section:last-child { margin-bottom: 80px; }
+
+.section-header-text {
+  margin-bottom: 16px; text-align: left; animation: slideInLeft .8s ease-out;
+
+  h2 {
+    font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 4px;
+    display: flex; align-items: center; gap: 8px;
+    text-shadow: 0 4px 20px rgba(0,0,0,.3);
+
+    &::after { content: '✨'; font-size: 16px; animation: sparkle 2s ease-in-out infinite; }
   }
 
-  .section-header-text {
-    margin-bottom: 16px;
-    text-align: left;
-    animation: slideInLeft 0.8s ease-out;
-
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: white;
-      margin: 0 0 4px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-
-      &::after {
-        content: '✨';
-        font-size: 16px;
-        animation: sparkle 2s ease-in-out infinite;
-      }
-    }
-
-    p {
-      font-size: 14px;
-      color: rgba(255,255,255,0.9);
-      margin: 0;
-      font-weight: 400;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    }
-  }
+  p { font-size: 15px; color: rgba(255,255,255,.95); margin: 0; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
 }
 
-.game-grid {
-  display: grid;
-  gap: 12px;
+/* ========= Cards grid =========
+   Senior tweak: show 2 columns everywhere for larger cards */
+.game-grid { display: grid; gap: 14px; }
+.game-grid.memory-categories,
+.game-grid.media-albums,
+.game-grid.brain-games { grid-template-columns: repeat(2, 1fr); }
 
-  &.memory-categories {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  &.media-albums,
-  &.brain-games {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
+/* ========= Card ========= */
 .game-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 16px 12px;
+  background: rgba(255,255,255,.96);
+  border-radius: 22px;
+  padding: 18px 14px;
   text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  border: 2px solid transparent;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.35);
+  transition: transform .3s ease, box-shadow .3s ease;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  position: relative; overflow: hidden; min-height: 168px;
+  display: flex; flex-direction: column; justify-content: space-between;
   backdrop-filter: blur(10px);
-  animation: slideInUp 0.8s ease-out;
+  animation: slideInUp .8s ease-out;
   z-index: 10;
 
-  // Animated gradient border
   &::before {
     content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
+    position: absolute; inset: -2px;
     background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
-    border-radius: 20px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: -1;
+    border-radius: 22px; opacity: 0; transition: opacity .3s ease; z-index: -1;
     animation: rainbow 3s linear infinite;
     pointer-events: none;
   }
 
   &:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-
-    &::before {
-      opacity: 1;
-    }
-
-    .game-icon {
-      transform: scale(1.2) rotate(10deg);
-    }
-
-    .play-button {
-      transform: scale(1.1);
-    }
-  }
-
-  &:active {
-    transform: translateY(-4px) scale(0.98);
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 16px 38px rgba(0,0,0,.25);
+    &::before { opacity: 1; }
   }
 
   .card-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
+    position: absolute; inset: 0;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,.12), transparent);
+    opacity: 0; transition: opacity .3s ease; pointer-events: none;
   }
+  &:hover .card-glow { opacity: 1; }
 
-  &:hover .card-glow {
-    opacity: 1;
-  }
-
-  .game-icon {
-    font-size: 32px;
-    margin-bottom: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    animation: bounce 2s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  h3 {
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 0 4px 0;
-    pointer-events: none;
-  }
-
-  p {
-    font-size: 12px;
-    color: #666;
-    margin: 0 0 12px 0;
-    line-height: 1.3;
-    pointer-events: none;
-  }
+  .game-icon { font-size: 40px; margin-bottom: 8px; transition: transform .25s ease; animation: none; }
+  h3 { font-size: 16px; font-weight: 800; color: #1f2937; margin: 0 0 4px; }
+  p  { font-size: 13px; color: rgba(31,41,55,.85); margin: 0 0 12px; line-height: 1.35; }
 
   .play-button {
     background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
+    color: #fff; padding: 10px 14px; border-radius: 24px;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
     margin-top: auto;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-    transition: all 0.3s ease;
-    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(102,126,234,.45);
+    transition: transform .2s ease;
+    ion-icon { font-size: 14px; }
+  }
+  &:hover .play-button { transform: scale(1.05); }
 
-    ion-icon {
-      font-size: 14px;
+  &.people-game { animation-delay: .1s; }
+  &.places-game { animation-delay: .2s; }
+  &.objects-game { animation-delay: .3s; }
+  &.memory-game { animation-delay: .4s; }
+  &.mini-games  { animation-delay: .5s; }
+}
+
+/* ========= Quick Progress card (kept) ========= */
+.progress-summary-card {
+  background: rgba(255,255,255,.95);
+  border-radius: 16px; padding: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.2);
+
+  .summary-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 15px;
+
+    .summary-stat {
+      display: flex; align-items: center; gap: 10px;
+
+      .stat-icon {
+        font-size: 24px; width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(102,126,234,.1); border-radius: 12px;
+      }
+      .stat-info {
+        display: flex; flex-direction: column;
+        .stat-number { font-size: 20px; font-weight: 800; color: #333; line-height: 1; }
+        .stat-label  { font-size: 11px; color: #666; font-weight: 600; }
+      }
     }
   }
 
-  // Individual card themes with animation delays
-  &.people-game {
-    animation-delay: 0.1s;
-  }
-
-  &.places-game {
-    animation-delay: 0.2s;
-  }
-
-  &.objects-game {
-    animation-delay: 0.3s;
-  }
-
-  &.memory-game {
-    animation-delay: 0.4s;
-  }
-
-  &.mini-games {
-    animation-delay: 0.5s;
+  .view-details-btn {
+    --color: #667eea;
+    font-weight: 700; font-size: 13px;
+    margin: 0; width: 100%; justify-content: space-between;
+    ion-icon { font-size: 14px; }
   }
 }
 
-// Footer Progress Section
-.footer-section {
-  margin: 30px 0 20px 0;
-  padding: 0 10px;
-  
-  .progress-footer-card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    text-align: center;
-    
-    .footer-content {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      
-      .footer-icon {
-        font-size: 40px;
-        width: 60px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 16px;
-        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
-      }
-      
-      .footer-text {
-        text-align: left;
-        
-        h3 {
-          font-size: 20px;
-          font-weight: 700;
-          color: #333;
-          margin: 0 0 4px 0;
-        }
-        
-        p {
-          font-size: 14px;
-          color: #666;
-          margin: 0;
-          font-weight: 500;
-        }
-      }
-    }
-    
-    .progress-footer-btn {
-      --border-radius: 16px;
-      --padding-top: 12px;
-      --padding-bottom: 12px;
-      --padding-start: 20px;
-      --padding-end: 20px;
-      font-weight: 700;
-      font-size: 16px;
-      height: 50px;
-      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-      
-      ion-icon {
-        font-size: 20px;
-        margin-right: 8px;
-      }
-    }
-  }
-}
+/* ========= Floating decor (softened for clarity) ========= */
+.floating-elements,
+.floating-circles { opacity: .15; }
 
-// Mobile adjustments for footer
-@media (max-width: 480px) {
-  .footer-section {
-    margin: 25px 0 15px 0;
-    padding: 0 5px;
-    
-    .progress-footer-card {
-      padding: 20px;
-      
-      .footer-content {
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 15px;
-        
-        .footer-icon {
-          font-size: 32px;
-          width: 50px;
-          height: 50px;
-        }
-        
-        .footer-text {
-          text-align: center;
-          
-          h3 {
-            font-size: 18px;
-          }
-          
-          p {
-            font-size: 13px;
-          }
-        }
-      }
-      
-      .progress-footer-btn {
-        font-size: 14px;
-        height: 45px;
-        
-        ion-icon {
-          font-size: 18px;
-        }
-      }
-    }
-  }
-}
-
-// Floating elements - fixed position with lower z-index
 .floating-elements {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1; // Lower than cards
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
 
   .floating-emoji {
-    position: absolute;
-    font-size: 24px;
+    position: absolute; font-size: 24px;
     animation: floatAround 8s ease-in-out infinite;
-    opacity: 0.7;
-    pointer-events: none;
+    opacity: .7; pointer-events: none;
   }
-
   .emoji-1 { top: 10%; left: 10%; animation-delay: 0s; }
   .emoji-2 { top: 20%; right: 15%; animation-delay: 2s; }
-  .emoji-3 { top: 60%; left: 5%; animation-delay: 4s; }
+  .emoji-3 { top: 60%; left: 5%;  animation-delay: 4s; }
   .emoji-4 { top: 70%; right: 10%; animation-delay: 6s; }
 }
 
-// Floating circular backgrounds
 .floating-circles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0; // Behind everything
-  overflow: hidden;
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
 
   .floating-circle {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08); // Very low opacity
-    animation: floatCircle 12s ease-in-out infinite;
-    pointer-events: none;
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    animation: floatCircle 12s ease-in-out infinite; pointer-events: none;
   }
-
-  .circle-1 { 
-    width: 120px; 
-    height: 120px; 
-    top: 15%; 
-    left: 8%; 
-    animation-delay: 0s; 
-  }
-  
-  .circle-2 { 
-    width: 80px; 
-    height: 80px; 
-    top: 25%; 
-    right: 12%; 
-    animation-delay: 3s; 
-  }
-  
-  .circle-3 { 
-    width: 150px; 
-    height: 150px; 
-    top: 55%; 
-    left: 15%; 
-    animation-delay: 6s; 
-  }
-  
-  .circle-4 { 
-    width: 100px; 
-    height: 100px; 
-    top: 70%; 
-    right: 8%; 
-    animation-delay: 9s; 
-  }
-  
-  .circle-5 { 
-    width: 60px; 
-    height: 60px; 
-    top: 40%; 
-    left: 50%; 
-    animation-delay: 2s; 
-  }
-  
-  .circle-6 { 
-    width: 90px; 
-    height: 90px; 
-    top: 80%; 
-    left: 40%; 
-    animation-delay: 5s; 
-  }
+  .circle-1 { width: 120px; height: 120px; top: 15%; left: 8%;  animation-delay: 0s; }
+  .circle-2 { width: 80px;  height: 80px;  top: 25%; right: 12%; animation-delay: 3s; }
+  .circle-3 { width: 150px; height: 150px; top: 55%; left: 15%; animation-delay: 6s; }
 }
 
-@keyframes floatCircle {
-  0%, 100% { 
-    transform: translateY(0px) translateX(0px) scale(1);
-    opacity: 0.08;
-  }
-  25% { 
-    transform: translateY(-20px) translateX(15px) scale(1.1);
-    opacity: 0.12;
-  }
-  50% { 
-    transform: translateY(-10px) translateX(-10px) scale(0.9);
-    opacity: 0.06;
-  }
-  75% { 
-    transform: translateY(-30px) translateX(8px) scale(1.05);
-    opacity: 0.10;
-  }
-}
-
-// Animations
-@keyframes slideInDown {
-  from { opacity: 0; transform: translateY(-50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(180deg); }
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-10px); }
-  60% { transform: translateY(-5px); }
-}
-
-@keyframes sparkle {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-@keyframes rainbow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes floatAround {
-  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
-  25% { transform: translateY(-15px) translateX(8px) rotate(90deg); }
-  50% { transform: translateY(-8px) translateX(-8px) rotate(180deg); }
-  75% { transform: translateY(-20px) translateX(4px) rotate(270deg); }
-}
-
-// Mobile optimizations
-@media (max-width: 480px) {
-  .game-grid {
-    gap: 10px;
-
-    &.memory-categories {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    &.brain-games {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  .game-card {
-    padding: 12px 8px;
-    min-height: 120px;
-
-    .game-icon {
-      font-size: 28px;
-    }
-
-    h3 {
-      font-size: 13px;
-    }
-
-    p {
-      font-size: 11px;
-    }
-
-    .play-button {
-      padding: 6px 10px;
-      font-size: 10px;
-
-      ion-icon {
-        font-size: 12px;
-      }
-    }
-  }
-
-  .game-section {
-    margin: 16px 0;
-    padding: 0 5px;
-    
-    &:last-child {
-      margin-bottom: 60px;
-    }
-  }
-  
-  // Fix grid spacing on mobile
-  .game-grid {
-    gap: 10px;
-    
-    &.memory-categories {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    
-    &.media-albums {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    
-    &.brain-games {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  
-  .game-card {
-    padding: 12px 8px;
-    min-height: 120px;
-    
-    .game-icon {
-      font-size: 28px;
-    }
-    
-    h3 {
-      font-size: 13px;
-    }
-    
-    p {
-      font-size: 11px;
-    }
-    
-    .play-button {
-      padding: 6px 10px;
-      font-size: 10px;
-      
-      ion-icon {
-        font-size: 12px;
-      }
-    }
-  }
-}
-
-// Extra small screens
-@media (max-width: 360px) {
-  .game-home-screen {
-    padding: 8px;
-    padding-bottom: 140px;
-  }
-  
-  .game-section {
-    margin: 12px 0;
-    
-    &:last-child {
-      margin-bottom: 80px;
-    }
-  }
-}
-
-// Fix ion-content scrolling
-ion-content {
-  --padding-bottom: 100px;
-  --overflow: auto;
-  height: auto;
-}
-
-// Ensure all sections are properly spaced
-.game-section {
-  margin: 25px 0;
-  padding: 0 10px;
-  position: relative;
-  z-index: 1;
-  
-  &:last-child {
-    margin-bottom: 80px; // Extra space for last section
-  }
-}
-
-// Mobile fixes
-@media (max-width: 480px) {
-  .game-home-screen {
-    padding: 8px;
-    padding-bottom: 180px; // Even more space on mobile
-    
-    // Remove any height constraints
-    min-height: auto;
-    height: auto;
-  }
-  
-  ion-content {
-    --padding-bottom: 120px;
-    height: auto;
-  }
-  
-  .game-section {
-    margin: 20px 0;
-    padding: 0 5px;
-    
-    &:last-child {
-      margin-bottom: 100px;
-    }
-  }
-  
-  // Make cards smaller to fit better
-  .game-grid {
-    gap: 8px;
-    
-    .game-card {
-      padding: 10px 6px;
-      min-height: 100px;
-      
-      .game-icon {
-        font-size: 24px;
-        margin-bottom: 6px;
-      }
-      
-      h3 {
-        font-size: 12px;
-        margin: 4px 0;
-      }
-      
-      p {
-        font-size: 10px;
-        margin: 2px 0 6px 0;
-      }
-      
-      .play-button {
-        padding: 4px 8px;
-        font-size: 9px;
-        
-        ion-icon {
-          font-size: 10px;
-          margin-right: 2px;
-        }
-      }
-    }
-  }
-}
-
-// Extra small screens
-@media (max-width: 360px) {
-  .game-home-screen {
-    padding: 5px;
-    padding-bottom: 200px; // Maximum space for very small screens
-  }
-  
-  .game-section {
-    margin: 15px 0;
-    
-    &:last-child {
-      margin-bottom: 120px;
-    }
-  }
-}
-
-// Remove any overflow hidden that might be blocking scroll
-* {
-  overflow-x: visible;
-}
-
-// Ensure floating elements don't interfere
-.floating-circles,
-.floating-elements {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-}
-
-// Quick Progress Summary Styles
-.progress-summary-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  
-  .summary-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 15px;
-    
-    .summary-stat {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      
-      .stat-icon {
-        font-size: 24px;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(102, 126, 234, 0.1);
-        border-radius: 12px;
-      }
-      
-      .stat-info {
-        display: flex;
-        flex-direction: column;
-        
-        .stat-number {
-          font-size: 18px;
-          font-weight: 700;
-          color: #333;
-          line-height: 1;
-        }
-        
-        .stat-label {
-          font-size: 11px;
-          color: #666;
-          font-weight: 500;
-        }
-      }
-    }
-  }
-  
-  .view-details-btn {
-    --color: #667eea;
-    font-weight: 600;
-    font-size: 12px;
-    margin: 0;
-    width: 100%;
-    justify-content: space-between;
-    
-    ion-icon {
-      font-size: 14px;
-    }
-  }
-}
-
-// Mobile adjustments for progress summary
-@media (max-width: 480px) {
-  .progress-summary-card {
-    padding: 15px;
-    
-    .summary-stats {
-      gap: 10px;
-      
-      .summary-stat {
-        gap: 8px;
-        
-        .stat-icon {
-          font-size: 20px;
-          width: 35px;
-          height: 35px;
-        }
-        
-        .stat-info {
-          .stat-number {
-            font-size: 16px;
-          }
-          
-          .stat-label {
-            font-size: 10px;
-          }
-        }
-      }
-    }
-  }
-}
-
-// Gaming Style Tab Footer
+/* ========= Footer (kept palette, simplified nav: Flashcards | Home | Progress) ========= */
 .tab-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: fixed; bottom: 0; left: 0; right: 0;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   border-top: 2px solid #667eea;
-  box-shadow: 0 -8px 32px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 -8px 32px rgba(102,126,234,.3);
   z-index: 1000;
-  
+
   &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
     background: linear-gradient(90deg, transparent, #667eea, transparent);
   }
-  
+
   .tab-nav {
-    display: flex;
-    height: 70px;
-    align-items: center;
-    position: relative;
-    padding: 0 10px;
-    
+    display: flex; height: 70px; align-items: center; position: relative; padding: 0 10px;
+
     .tab-item {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      padding: 8px 4px;
-      border-radius: 12px;
-      position: relative;
-      
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; transition: all .25s ease;
+      padding: 10px 6px; border-radius: 12px; position: relative;
+      min-width: 100px; /* bigger touch target */
+
       &::before {
         content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 0;
-        height: 2px;
-        background: #667eea;
-        transition: width 0.3s ease;
+        position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: 0; height: 2px; background: #667eea; transition: width .25s ease;
       }
-      
+
       ion-icon {
-        font-size: 26px;
-        color: #8892b0;
-        transition: all 0.3s ease;
-        filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0));
+        font-size: 28px; color: #c7cee2;
+        transition: all .25s ease;
+        filter: drop-shadow(0 0 8px rgba(102,126,234,0));
       }
-      
       span {
-        font-size: 10px;
-        color: #8892b0;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        transition: all 0.3s ease;
+        font-size: 12px; color: #c7cee2; font-weight: 800; letter-spacing: .3px;
+        text-transform: none; transition: color .25s ease;
       }
-      
+
       &:hover {
-        background: rgba(102, 126, 234, 0.1);
-        transform: translateY(-2px);
-        
-        &::before {
-          width: 30px;
-        }
-        
-        ion-icon {
-          color: #667eea;
-          filter: drop-shadow(0 0 12px rgba(102, 126, 234, 0.6));
-          transform: scale(1.1);
-        }
-        
-        span {
-          color: #667eea;
-        }
+        background: rgba(102,126,234,.1); transform: translateY(-2px);
+        &::before { width: 36px; }
+        ion-icon { color: #8ea2ff; filter: drop-shadow(0 0 10px rgba(102,126,234,.5)); transform: scale(1.06); }
+        span { color: #8ea2ff; }
       }
-      
+
       &.active:not(.center-home) {
-        background: rgba(102, 126, 234, 0.15);
-        
-        &::before {
-          width: 40px;
-        }
-        
-        ion-icon {
-          color: #667eea;
-          filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.8));
-          transform: scale(1.15);
-        }
-        
-        span {
-          color: #667eea;
-          font-weight: 700;
-        }
+        background: rgba(102,126,234,.14);
+        &::before { width: 44px; }
+        ion-icon { color: #a7b6ff; filter: drop-shadow(0 0 12px rgba(102,126,234,.6)); transform: scale(1.08); }
+        span { color: #a7b6ff; }
       }
-      
-      // Gaming Style Center Home Circle
+
       &.center-home {
         position: relative;
-        
         .home-circle {
-          width: 60px;
-          height: 60px;
+          width: 68px; height: 68px;
           background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
           border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 
-            0 0 20px rgba(102, 126, 234, 0.6),
-            0 0 40px rgba(102, 126, 234, 0.4),
-            inset 0 2px 10px rgba(255, 255, 255, 0.2);
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 0 20px rgba(102,126,234,.6), 0 0 40px rgba(102,126,234,.4), inset 0 2px 10px rgba(255,255,255,.2);
           border: 3px solid #1a1a2e;
-          cursor: pointer;
-          transition: all 0.4s ease;
-          margin-top: -15px;
-          position: relative;
-          
+          cursor: pointer; transition: transform .3s ease, box-shadow .3s ease;
+          margin-top: -15px; position: relative;
+
           &::before {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: -5px;
-            right: -5px;
-            bottom: -5px;
-            border-radius: 50%;
+            content: ''; position: absolute; inset: -5px; border-radius: 50%;
             background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            z-index: -1; opacity: 0; transition: opacity .3s ease;
           }
-          
           &::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80px;
-            height: 80px;
-            border: 2px solid rgba(102, 126, 234, 0.3);
-            border-radius: 50%;
-            animation: pulse-ring 2s infinite;
+            content: ''; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 84px; height: 84px;
+            border: 2px solid rgba(102,126,234,.3); border-radius: 50%; animation: pulse-ring 2s infinite;
           }
-          
-          ion-icon {
-            font-size: 28px;
-            color: white;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
-            z-index: 2;
-          }
-          
+          ion-icon { font-size: 28px; color: #fff; filter: drop-shadow(0 2px 8px rgba(0,0,0,.3)); z-index: 2; }
+
           &:hover {
-            transform: scale(1.15) translateY(-3px);
-            box-shadow: 
-              0 0 30px rgba(102, 126, 234, 0.8),
-              0 0 60px rgba(102, 126, 234, 0.6),
-              inset 0 2px 15px rgba(255, 255, 255, 0.3);
-            
-            &::before {
-              opacity: 1;
-            }
-            
-            ion-icon {
-              transform: scale(1.1);
-            }
+            transform: scale(1.12) translateY(-3px);
+            box-shadow: 0 0 30px rgba(102,126,234,.8), 0 0 60px rgba(102,126,234,.6), inset 0 2px 15px rgba(255,255,255,.3);
+            &::before { opacity: 1; }
           }
-          
-          &:active {
-            transform: scale(1.05) translateY(-2px);
-          }
+          &:active { transform: scale(1.05) translateY(-2px); }
         }
       }
     }
   }
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1.2);
-    opacity: 0;
+/* ========= Generic fixes ========= */
+ion-content { --padding-bottom: 100px; --overflow: auto; height: auto; }
+* { overflow-x: visible; }
+
+/* ========= Animations ========= */
+@keyframes slideInDown { from { opacity: 0; transform: translateY(-50px);} to { opacity: 1; transform: translateY(0);} }
+@keyframes slideInUp   { from { opacity: 0; transform: translateY(50px);}  to { opacity: 1; transform: translateY(0);} }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px);} to { opacity: 1; transform: translateX(0);} }
+@keyframes float       { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-20px) rotate(180deg)} }
+@keyframes bounce      { 0%,20%,50%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-10px)} 60%{transform:translateY(-5px)} }
+@keyframes sparkle     { 0%,100%{transform:scale(1) rotate(0);opacity:1} 50%{transform:scale(1.2) rotate(180deg);opacity:.8} }
+@keyframes pulse       { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+@keyframes rainbow     { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes shimmer     { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+@keyframes floatAround { 0%,100%{transform:translate(0,0) rotate(0)} 25%{transform:translate(-2px, -12px) rotate(90deg)} 50%{transform:translate(-6px,-4px) rotate(180deg)} 75%{transform:translate(-2px,-16px) rotate(270deg)} }
+@keyframes floatCircle { 0%,100%{transform:translateY(0) translateX(0) scale(1); opacity:.08}
+  25%{transform:translateY(-20px) translateX(15px) scale(1.1); opacity:.12}
+  50%{transform:translateY(-10px) translateX(-10px) scale(.9); opacity:.06}
+  75%{transform:translateY(-30px) translateX(8px) scale(1.05); opacity:.1}
+}
+@keyframes pulse-ring { 0%{transform:translate(-50%,-50%) scale(.8); opacity:1} 100%{transform:translate(-50%,-50%) scale(1.2); opacity:0} }
+
+/* ========= Accessibility: reduce motion ========= */
+@media (prefers-reduced-motion: reduce) {
+  .floating-elements *, .floating-circles *, .game-card,
+  .game-header .profile-bubble, .game-section .section-header-text {
+    animation: none !important;
   }
 }
 
-// Add padding to content for footer
-.game-home-screen {
-  padding-bottom: 80px;
-}
-
-// Mobile adjustments
+/* ========= Mobile tuning ========= */
 @media (max-width: 480px) {
-  .tab-footer {
-    .tab-nav {
-      height: 65px;
-      padding: 0 5px;
-      
-      .tab-item {
-        padding: 6px 2px;
-        
-        ion-icon {
-          font-size: 24px;
-        }
-        
-        span {
-          font-size: 9px;
-        }
-        
-        &.center-home {
-          .home-circle {
-            width: 55px;
-            height: 55px;
-            border: 2px solid #1a1a2e;
-            margin-top: -12px;
-            
-            &::after {
-              width: 70px;
-              height: 70px;
-            }
-            
-            ion-icon {
-              font-size: 26px;
-            }
-          }
-        }
-      }
-    }
+  .game-home-screen { padding: 8px; padding-bottom: 180px; min-height: auto; height: auto; }
+  ion-content { --padding-bottom: 120px; height: auto; }
+
+  .game-grid.memory-categories,
+  .game-grid.media-albums,
+  .game-grid.brain-games { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .game-card { min-height: 160px; padding: 16px 12px; }
+  .game-card .game-icon { font-size: 36px; }
+  .game-card h3 { font-size: 15px; }
+  .game-card p  { font-size: 12.5px; }
+  .game-card .play-button { font-size: 12px; }
+
+  .tab-footer .tab-nav { height: 65px; padding: 0 5px; }
+  .tab-footer .tab-nav .tab-item { padding: 8px 2px; }
+  .tab-footer .tab-nav .tab-item.center-home .home-circle {
+    width: 62px; height: 62px; border: 2px solid #1a1a2e; margin-top: -12px;
   }
-  
-  .game-home-screen {
-    padding-bottom: 75px;
-  }
+}
+
+/* ========= Extra-small screens ========= */
+@media (max-width: 360px) {
+  .game-home-screen { padding: 6px; padding-bottom: 200px; }
+  .game-section:last-child { margin-bottom: 120px; }
+}
+
+/* ========= Focus rings for keyboard users ========= */
+.game-card:focus-visible,
+.tab-footer .tab-item:focus-visible {
+  outline: 3px solid #f093fb;
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+/* Header styling */
+.app-header ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color: #fff;
+  --min-height: 64px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  padding: 0 8px;
+}
+
+.app-title {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: .5px;
+}
+
+/* Patient Mode toggle chip */
+.mode-toggle {
+  --background: rgba(255,255,255,0.15);
+  --border-radius: 18px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mode-toggle ion-icon {
+  font-size: 16px;
+}
+.mode-toggle:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Icon-only button */
+.icon-btn {
+  --background: transparent;
+  color: #fff;
+  margin-left: 4px;
+}
+.icon-btn ion-icon {
+  font-size: 22px;
 }
